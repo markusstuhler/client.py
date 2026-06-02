@@ -17,12 +17,14 @@ from deebot_client.capabilities import (
     DeviceType,
 )
 from deebot_client.commands.json import (
+    GetAnimProtect,
     GetBorderSwitch,
     GetChildLock,
     GetCrossMapBorderWarning,
     GetCutDirection,
     GetMoveUpWarning,
     GetSafeProtect,
+    SetAnimProtect,
     SetBorderSwitch,
     SetChildLock,
     SetCrossMapBorderWarning,
@@ -46,6 +48,7 @@ from deebot_client.commands.json.volume import GetVolume, SetVolume
 from deebot_client.const import DataType
 from deebot_client.events import (
     AdvancedModeEvent,
+    AnimProtectEvent,
     AvailabilityEvent,
     BatteryEvent,
     BorderSwitchEvent,
@@ -125,6 +128,9 @@ def get_device_info() -> StaticDeviceInfo:
                 ),
                 safe_protect=CapabilitySetEnable(
                     SafeProtectEvent, [GetSafeProtect()], SetSafeProtect
+                ),
+                anim_protect=CapabilitySet(
+                    AnimProtectEvent, [GetAnimProtect()], SetAnimProtect
                 ),
                 true_detect=CapabilitySetEnable(
                     TrueDetectEvent, [GetTrueDetect()], SetTrueDetect

@@ -22,6 +22,7 @@ from deebot_client.commands.json.clean_count import GetCleanCount
 from deebot_client.commands.json.clean_logs import GetCleanLogs
 from deebot_client.commands.json.clean_preference import GetCleanPreference
 from deebot_client.commands.json.continuous_cleaning import GetContinuousCleaning
+from deebot_client.commands.json.anim_protect import GetAnimProtect
 from deebot_client.commands.json.cross_map_border_warning import (
     GetCrossMapBorderWarning,
 )
@@ -44,6 +45,7 @@ from deebot_client.commands.json.volume import GetVolume
 from deebot_client.commands.json.water_info import GetWaterInfo
 from deebot_client.events import (
     AdvancedModeEvent,
+    AnimProtectEvent,
     AutoEmptyEvent,
     AvailabilityEvent,
     BatteryEvent,
@@ -121,6 +123,7 @@ async def test_get_static_device_info(
             "5xu9h3",
             {
                 AdvancedModeEvent: [GetAdvancedMode()],
+                AnimProtectEvent: [GetAnimProtect()],
                 AvailabilityEvent: [GetBattery(is_available_check=True)],
                 BatteryEvent: [GetBattery()],
                 BorderSwitchEvent: [GetBorderSwitch()],
@@ -145,6 +148,7 @@ async def test_get_static_device_info(
             "itk04l",
             {
                 AdvancedModeEvent: [GetAdvancedMode()],
+                AnimProtectEvent: [GetAnimProtect()],
                 AvailabilityEvent: [GetBattery(is_available_check=True)],
                 BatteryEvent: [GetBattery()],
                 BorderSwitchEvent: [GetBorderSwitch()],

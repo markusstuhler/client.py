@@ -312,6 +312,15 @@ class SafeProtectEvent(EnableEvent):
 
 
 @dataclass(frozen=True)
+class AnimProtectEvent(Event):
+    """Animal protection time window event."""
+
+    enabled: bool
+    start: str
+    end: str
+
+
+@dataclass(frozen=True)
 class CutDirectionEvent(Event):
     """Cut direction event representation."""
 
